@@ -1,0 +1,2973 @@
+{
+  "target": "Driver finishes in the top three of a Grand Prix",
+  "source": "Jolpica F1 data dump (CC BY-NC-SA 4.0)",
+  "dataThrough": "2026-12-06",
+  "splits": {
+    "train": { "seasons": "2012-2022", "races": 221, "rows": 4603 },
+    "validation": { "seasons": "2023-2024", "races": 46, "rows": 919 },
+    "test": { "seasons": "2025-2026", "races": 47, "rows": 985 }
+  },
+  "preWeekend": {
+    "chosen": "logistic C=1.0",
+    "validation": {
+      "logistic C=0.01": {
+        "logLoss": 0.2752,
+        "brier": 0.0869,
+        "rocAuc": 0.8903,
+        "top3Precision": 0.529
+      },
+      "logistic C=0.03": {
+        "logLoss": 0.2731,
+        "brier": 0.0866,
+        "rocAuc": 0.8915,
+        "top3Precision": 0.5217
+      },
+      "logistic C=0.1": {
+        "logLoss": 0.2721,
+        "brier": 0.0863,
+        "rocAuc": 0.8923,
+        "top3Precision": 0.529
+      },
+      "logistic C=0.3": {
+        "logLoss": 0.2718,
+        "brier": 0.0862,
+        "rocAuc": 0.8926,
+        "top3Precision": 0.529
+      },
+      "logistic C=1.0": {
+        "logLoss": 0.2716,
+        "brier": 0.0862,
+        "rocAuc": 0.8926,
+        "top3Precision": 0.529
+      },
+      "gradient boosting": {
+        "logLoss": 0.2892,
+        "brier": 0.0906,
+        "rocAuc": 0.8767,
+        "top3Precision": 0.5
+      }
+    },
+    "test": { "logLoss": 0.2451, "brier": 0.0789, "rocAuc": 0.9141, "top3Precision": 0.5816 },
+    "testBySeason": {
+      "2025": { "logLoss": 0.2378, "brier": 0.073, "rocAuc": 0.9191, "top3Precision": 0.6528 },
+      "2026": { "logLoss": 0.2521, "brier": 0.0845, "rocAuc": 0.9014, "top3Precision": 0.5072 }
+    },
+    "calibration": [
+      { "range": "0-5%", "predicted": 0.017, "observed": 0.006, "count": 625 },
+      { "range": "5-15%", "predicted": 0.097, "observed": 0.139, "count": 79 },
+      { "range": "15-30%", "predicted": 0.225, "observed": 0.322, "count": 90 },
+      { "range": "30-50%", "predicted": 0.395, "observed": 0.375, "count": 96 },
+      { "range": "50-70%", "predicted": 0.602, "observed": 0.625, "count": 56 },
+      { "range": "70-100%", "predicted": 0.797, "observed": 0.667, "count": 39 }
+    ],
+    "coefficients": [
+      {
+        "feature": "driver_grid_form",
+        "label": "Driver: average grid slot, last 5 races",
+        "weight": -0.725
+      },
+      {
+        "feature": "championship_share",
+        "label": "Season points as a share of the leader's",
+        "weight": 0.647
+      },
+      { "feature": "team_form", "label": "Team: average finish, last 5 races", "weight": -0.587 },
+      {
+        "feature": "driver_retirement_rate",
+        "label": "Driver: retirement rate, last 10 races",
+        "weight": 0.184
+      },
+      {
+        "feature": "driver_podium_rate",
+        "label": "Driver: podium rate, last 10 races",
+        "weight": 0.142
+      },
+      {
+        "feature": "team_podium_rate",
+        "label": "Team: podiums per car, last 10 races",
+        "weight": 0.115
+      },
+      {
+        "feature": "circuit_form",
+        "label": "Driver: average finish at this circuit, last 3 visits",
+        "weight": -0.051
+      },
+      { "feature": "driver_form", "label": "Driver: average finish, last 5 races", "weight": 0.026 }
+    ]
+  },
+  "postQualifying": {
+    "chosen": "logistic C=1.0",
+    "validation": {
+      "logistic C=0.01": {
+        "logLoss": 0.2376,
+        "brier": 0.0751,
+        "rocAuc": 0.9236,
+        "top3Precision": 0.5942
+      },
+      "logistic C=0.03": {
+        "logLoss": 0.2299,
+        "brier": 0.0726,
+        "rocAuc": 0.9288,
+        "top3Precision": 0.6232
+      },
+      "logistic C=0.1": {
+        "logLoss": 0.2274,
+        "brier": 0.0713,
+        "rocAuc": 0.9311,
+        "top3Precision": 0.6304
+      },
+      "logistic C=0.3": {
+        "logLoss": 0.2265,
+        "brier": 0.0708,
+        "rocAuc": 0.9318,
+        "top3Precision": 0.6522
+      },
+      "logistic C=1.0": {
+        "logLoss": 0.2262,
+        "brier": 0.0706,
+        "rocAuc": 0.932,
+        "top3Precision": 0.6594
+      },
+      "gradient boosting": {
+        "logLoss": 0.2322,
+        "brier": 0.0721,
+        "rocAuc": 0.9266,
+        "top3Precision": 0.6377
+      }
+    },
+    "test": { "logLoss": 0.2148, "brier": 0.0658, "rocAuc": 0.9369, "top3Precision": 0.6667 },
+    "testBySeason": {
+      "2025": { "logLoss": 0.2076, "brier": 0.0611, "rocAuc": 0.9396, "top3Precision": 0.7222 },
+      "2026": { "logLoss": 0.2217, "brier": 0.0703, "rocAuc": 0.9313, "top3Precision": 0.6087 }
+    },
+    "calibration": [
+      { "range": "0-5%", "predicted": 0.01, "observed": 0.011, "count": 636 },
+      { "range": "5-15%", "predicted": 0.092, "observed": 0.052, "count": 77 },
+      { "range": "15-30%", "predicted": 0.217, "observed": 0.214, "count": 70 },
+      { "range": "30-50%", "predicted": 0.398, "observed": 0.4, "count": 85 },
+      { "range": "50-70%", "predicted": 0.587, "observed": 0.606, "count": 66 },
+      { "range": "70-100%", "predicted": 0.782, "observed": 0.804, "count": 51 }
+    ],
+    "coefficients": [
+      { "feature": "grid", "label": "Starting grid slot", "weight": -1.576 },
+      {
+        "feature": "championship_share",
+        "label": "Season points as a share of the leader's",
+        "weight": 0.455
+      },
+      {
+        "feature": "driver_grid_form",
+        "label": "Driver: average grid slot, last 5 races",
+        "weight": -0.304
+      },
+      { "feature": "team_form", "label": "Team: average finish, last 5 races", "weight": -0.289 },
+      {
+        "feature": "driver_podium_rate",
+        "label": "Driver: podium rate, last 10 races",
+        "weight": 0.186
+      },
+      {
+        "feature": "driver_retirement_rate",
+        "label": "Driver: retirement rate, last 10 races",
+        "weight": 0.123
+      },
+      {
+        "feature": "team_podium_rate",
+        "label": "Team: podiums per car, last 10 races",
+        "weight": 0.103
+      },
+      {
+        "feature": "driver_form",
+        "label": "Driver: average finish, last 5 races",
+        "weight": -0.035
+      },
+      {
+        "feature": "circuit_form",
+        "label": "Driver: average finish at this circuit, last 3 visits",
+        "weight": -0.0
+      }
+    ]
+  },
+  "baselines": {
+    "Same chance for every driver": {
+      "logLoss": 0.4104,
+      "brier": 0.1226,
+      "rocAuc": 0.5145,
+      "top3Precision": 0.1431
+    },
+    "Championship order only": {
+      "logLoss": 0.2603,
+      "brier": 0.0815,
+      "rocAuc": 0.9059,
+      "top3Precision": 0.5816
+    },
+    "Grid order only (after qualifying)": {
+      "logLoss": 0.2326,
+      "brier": 0.065,
+      "rocAuc": 0.9236,
+      "top3Precision": 0.6738
+    }
+  },
+  "backtest": [
+    {
+      "season": 2025,
+      "round": 1,
+      "race": "Australian Grand Prix",
+      "date": "2025-03-16",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.659,
+          "postQualifying": 0.745,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.538,
+          "postQualifying": 0.37,
+          "finished": 8
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.431,
+          "postQualifying": 0.562,
+          "finished": 2
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.398,
+          "postQualifying": 0.384,
+          "finished": 3
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.333,
+          "postQualifying": 0.526,
+          "finished": 9
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.232,
+          "postQualifying": 0.14,
+          "finished": 10
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 2,
+      "race": "Chinese Grand Prix",
+      "date": "2025-03-23",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.942,
+          "postQualifying": 0.785,
+          "finished": 2
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.585,
+          "postQualifying": 0.638,
+          "finished": 3
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.405,
+          "postQualifying": 0.458,
+          "finished": 4
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.217,
+          "postQualifying": 0.473,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.187,
+          "postQualifying": 0.205,
+          "finished": 18
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.097,
+          "postQualifying": 0.146,
+          "finished": 19
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 3,
+      "race": "Japanese Grand Prix",
+      "date": "2025-04-06",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.792,
+          "postQualifying": 0.768,
+          "finished": 2
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.585,
+          "postQualifying": 0.444,
+          "finished": 5
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.532,
+          "postQualifying": 0.547,
+          "finished": 3
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.399,
+          "postQualifying": 0.629,
+          "finished": 1
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.137,
+          "postQualifying": 0.15,
+          "finished": 6
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.12,
+          "postQualifying": 0.228,
+          "finished": 4
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 4,
+      "race": "Bahrain Grand Prix",
+      "date": "2025-04-13",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.791,
+          "postQualifying": 0.58,
+          "finished": 3
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.583,
+          "postQualifying": 0.728,
+          "finished": 1
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.53,
+          "postQualifying": 0.359,
+          "finished": 6
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.446,
+          "postQualifying": 0.507,
+          "finished": 2
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.144,
+          "postQualifying": 0.191,
+          "finished": 11
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.132,
+          "postQualifying": 0.364,
+          "finished": 4
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 5,
+      "race": "Saudi Arabian Grand Prix",
+      "date": "2025-04-20",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.743,
+          "postQualifying": 0.317,
+          "finished": 4
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.697,
+          "postQualifying": 0.724,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.488,
+          "postQualifying": 0.549,
+          "finished": 5
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.422,
+          "postQualifying": 0.653,
+          "finished": 2
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.165,
+          "postQualifying": 0.278,
+          "finished": 3
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.139,
+          "postQualifying": 0.178,
+          "finished": 6
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 6,
+      "race": "Miami Grand Prix",
+      "date": "2025-05-04",
+      "drivers": [
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.714,
+          "postQualifying": 0.636,
+          "finished": 1
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.646,
+          "postQualifying": 0.702,
+          "finished": 2
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.455,
+          "postQualifying": 0.388,
+          "finished": 3
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.455,
+          "postQualifying": 0.635,
+          "finished": 4
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.239,
+          "postQualifying": 0.141,
+          "finished": 7
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.145,
+          "postQualifying": 0.26,
+          "finished": 6
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 7,
+      "race": "Emilia Romagna Grand Prix",
+      "date": "2025-05-18",
+      "drivers": [
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.752,
+          "postQualifying": 0.826,
+          "finished": 3
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.663,
+          "postQualifying": 0.643,
+          "finished": 2
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.437,
+          "postQualifying": 0.6,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.436,
+          "postQualifying": 0.545,
+          "finished": 7
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.204,
+          "postQualifying": 0.063,
+          "finished": 6
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.191,
+          "postQualifying": 0.032,
+          "finished": 19
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 8,
+      "race": "Monaco Grand Prix",
+      "date": "2025-05-25",
+      "drivers": [
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.744,
+          "postQualifying": 0.778,
+          "finished": 3
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.664,
+          "postQualifying": 0.817,
+          "finished": 1
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.499,
+          "postQualifying": 0.536,
+          "finished": 4
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.362,
+          "postQualifying": 0.056,
+          "finished": 11
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.243,
+          "postQualifying": 0.452,
+          "finished": 2
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.146,
+          "postQualifying": 0.017,
+          "finished": 18
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 9,
+      "race": "Spanish Grand Prix",
+      "date": "2025-06-01",
+      "drivers": [
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.791,
+          "postQualifying": 0.805,
+          "finished": 1
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.745,
+          "postQualifying": 0.761,
+          "finished": 2
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.473,
+          "postQualifying": 0.53,
+          "finished": 10
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.303,
+          "postQualifying": 0.21,
+          "finished": 3
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.225,
+          "postQualifying": 0.308,
+          "finished": 4
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.128,
+          "postQualifying": 0.164,
+          "finished": 6
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 10,
+      "race": "Canadian Grand Prix",
+      "date": "2025-06-15",
+      "drivers": [
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.826,
+          "postQualifying": 0.772,
+          "finished": 4
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.789,
+          "postQualifying": 0.565,
+          "finished": 18
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.409,
+          "postQualifying": 0.541,
+          "finished": 2
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.296,
+          "postQualifying": 0.171,
+          "finished": 5
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.193,
+          "postQualifying": 0.473,
+          "finished": 1
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.147,
+          "postQualifying": 0.176,
+          "finished": 6
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.078,
+          "postQualifying": 0.158,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 11,
+      "race": "Austrian Grand Prix",
+      "date": "2025-06-29",
+      "drivers": [
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.769,
+          "postQualifying": 0.741,
+          "finished": 2
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.738,
+          "postQualifying": 0.795,
+          "finished": 1
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.46,
+          "postQualifying": 0.29,
+          "finished": 18
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.282,
+          "postQualifying": 0.313,
+          "finished": 5
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.262,
+          "postQualifying": 0.445,
+          "finished": 3
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.147,
+          "postQualifying": 0.215,
+          "finished": 4
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 12,
+      "race": "British Grand Prix",
+      "date": "2025-07-06",
+      "drivers": [
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.805,
+          "postQualifying": 0.77,
+          "finished": 2
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.785,
+          "postQualifying": 0.718,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.345,
+          "postQualifying": 0.27,
+          "finished": 14
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.335,
+          "postQualifying": 0.546,
+          "finished": 5
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.216,
+          "postQualifying": 0.204,
+          "finished": 4
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.208,
+          "postQualifying": 0.312,
+          "finished": 10
+        },
+        {
+          "id": "hulkenberg",
+          "name": "Nico Hülkenberg",
+          "team": "Sauber",
+          "preWeekend": 0.014,
+          "postQualifying": 0.001,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 13,
+      "race": "Belgian Grand Prix",
+      "date": "2025-07-27",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.819,
+          "postQualifying": 0.872,
+          "finished": 2
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.814,
+          "postQualifying": 0.847,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.322,
+          "postQualifying": 0.438,
+          "finished": 3
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.319,
+          "postQualifying": 0.388,
+          "finished": 4
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.212,
+          "postQualifying": 0.009,
+          "finished": 7
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.185,
+          "postQualifying": 0.203,
+          "finished": 5
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 14,
+      "race": "Hungarian Grand Prix",
+      "date": "2025-08-03",
+      "drivers": [
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.836,
+          "postQualifying": 0.851,
+          "finished": 2
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.822,
+          "postQualifying": 0.798,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.326,
+          "postQualifying": 0.587,
+          "finished": 4
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.302,
+          "postQualifying": 0.167,
+          "finished": 9
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.242,
+          "postQualifying": 0.328,
+          "finished": 3
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.165,
+          "postQualifying": 0.037,
+          "finished": 12
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 15,
+      "race": "Dutch Grand Prix",
+      "date": "2025-08-31",
+      "drivers": [
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.845,
+          "postQualifying": 0.874,
+          "finished": 1
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.844,
+          "postQualifying": 0.836,
+          "finished": 18
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.349,
+          "postQualifying": 0.284,
+          "finished": 19
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.272,
+          "postQualifying": 0.29,
+          "finished": 4
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.254,
+          "postQualifying": 0.389,
+          "finished": 2
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.121,
+          "postQualifying": 0.106,
+          "finished": 20
+        },
+        {
+          "id": "hadjar",
+          "name": "Isack Hadjar",
+          "team": "RB F1 Team",
+          "preWeekend": 0.018,
+          "postQualifying": 0.074,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 16,
+      "race": "Italian Grand Prix",
+      "date": "2025-09-07",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.9,
+          "postQualifying": 0.825,
+          "finished": 2
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.897,
+          "postQualifying": 0.799,
+          "finished": 3
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.293,
+          "postQualifying": 0.33,
+          "finished": 4
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.268,
+          "postQualifying": 0.51,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.222,
+          "postQualifying": 0.249,
+          "finished": 5
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.089,
+          "postQualifying": 0.041,
+          "finished": 6
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 17,
+      "race": "Azerbaijan Grand Prix",
+      "date": "2025-09-21",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.864,
+          "postQualifying": 0.689,
+          "finished": 7
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.863,
+          "postQualifying": 0.558,
+          "finished": 20
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.399,
+          "postQualifying": 0.717,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.258,
+          "postQualifying": 0.109,
+          "finished": 9
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.226,
+          "postQualifying": 0.288,
+          "finished": 2
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.071,
+          "postQualifying": 0.027,
+          "finished": 8
+        },
+        {
+          "id": "sainz",
+          "name": "Carlos Sainz",
+          "team": "Williams",
+          "preWeekend": 0.02,
+          "postQualifying": 0.146,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 18,
+      "race": "Singapore Grand Prix",
+      "date": "2025-10-05",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.772,
+          "postQualifying": 0.605,
+          "finished": 3
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.767,
+          "postQualifying": 0.716,
+          "finished": 4
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.477,
+          "postQualifying": 0.575,
+          "finished": 2
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.297,
+          "postQualifying": 0.531,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.245,
+          "postQualifying": 0.171,
+          "finished": 6
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.089,
+          "postQualifying": 0.176,
+          "finished": 5
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 19,
+      "race": "United States Grand Prix",
+      "date": "2025-10-19",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.698,
+          "postQualifying": 0.72,
+          "finished": 2
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.684,
+          "postQualifying": 0.518,
+          "finished": 5
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.519,
+          "postQualifying": 0.655,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.42,
+          "postQualifying": 0.423,
+          "finished": 6
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.186,
+          "postQualifying": 0.319,
+          "finished": 3
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.16,
+          "postQualifying": 0.121,
+          "finished": 13
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 20,
+      "race": "Mexico City Grand Prix",
+      "date": "2025-10-26",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.667,
+          "postQualifying": 0.757,
+          "finished": 1
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.638,
+          "postQualifying": 0.521,
+          "finished": 3
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.61,
+          "postQualifying": 0.418,
+          "finished": 5
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.385,
+          "postQualifying": 0.413,
+          "finished": 7
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.205,
+          "postQualifying": 0.394,
+          "finished": 2
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.153,
+          "postQualifying": 0.145,
+          "finished": 6
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 21,
+      "race": "São Paulo Grand Prix",
+      "date": "2025-11-09",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.661,
+          "postQualifying": 0.879,
+          "finished": 1
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.586,
+          "postQualifying": 0.033,
+          "finished": 3
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.572,
+          "postQualifying": 0.669,
+          "finished": 5
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.358,
+          "postQualifying": 0.318,
+          "finished": 4
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.298,
+          "postQualifying": 0.484,
+          "finished": 19
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.166,
+          "postQualifying": 0.364,
+          "finished": 2
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 22,
+      "race": "Las Vegas Grand Prix",
+      "date": "2025-11-22",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.706,
+          "postQualifying": 0.859,
+          "finished": 19
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.578,
+          "postQualifying": 0.548,
+          "finished": 20
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.473,
+          "postQualifying": 0.684,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.411,
+          "postQualifying": 0.444,
+          "finished": 2
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.261,
+          "postQualifying": 0.125,
+          "finished": 4
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.22,
+          "postQualifying": 0.013,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 23,
+      "race": "Qatar Grand Prix",
+      "date": "2025-11-30",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.708,
+          "postQualifying": 0.741,
+          "finished": 4
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.573,
+          "postQualifying": 0.699,
+          "finished": 2
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.495,
+          "postQualifying": 0.601,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.453,
+          "postQualifying": 0.455,
+          "finished": 6
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.283,
+          "postQualifying": 0.099,
+          "finished": 8
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.17,
+          "postQualifying": 0.202,
+          "finished": 5
+        },
+        {
+          "id": "sainz",
+          "name": "Carlos Sainz",
+          "team": "Williams",
+          "preWeekend": 0.022,
+          "postQualifying": 0.042,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2025,
+      "round": 24,
+      "race": "Abu Dhabi Grand Prix",
+      "date": "2025-12-07",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.725,
+          "postQualifying": 0.736,
+          "finished": 3
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.584,
+          "postQualifying": 0.612,
+          "finished": 2
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.538,
+          "postQualifying": 0.731,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.431,
+          "postQualifying": 0.439,
+          "finished": 5
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.24,
+          "postQualifying": 0.249,
+          "finished": 4
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.163,
+          "postQualifying": 0.024,
+          "finished": 15
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 1,
+      "race": "Australian Grand Prix",
+      "date": "2026-03-08",
+      "drivers": [
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.736,
+          "postQualifying": 0.604,
+          "finished": 5
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.62,
+          "postQualifying": 0.576,
+          "finished": 21
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.541,
+          "postQualifying": 0.029,
+          "finished": 6
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.388,
+          "postQualifying": 0.665,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.209,
+          "postQualifying": 0.326,
+          "finished": 3
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.133,
+          "postQualifying": 0.358,
+          "finished": 2
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 2,
+      "race": "Chinese Grand Prix",
+      "date": "2026-03-15",
+      "drivers": [
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.873,
+          "postQualifying": 0.826,
+          "finished": 2
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.464,
+          "postQualifying": 0.695,
+          "finished": 1
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.445,
+          "postQualifying": 0.327,
+          "finished": 20
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.301,
+          "postQualifying": 0.37,
+          "finished": 4
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.224,
+          "postQualifying": 0.222,
+          "finished": 19
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.189,
+          "postQualifying": 0.161,
+          "finished": 16
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.073,
+          "postQualifying": 0.225,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 3,
+      "race": "Japanese Grand Prix",
+      "date": "2026-03-29",
+      "drivers": [
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.866,
+          "postQualifying": 0.826,
+          "finished": 4
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.654,
+          "postQualifying": 0.8,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.397,
+          "postQualifying": 0.423,
+          "finished": 3
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.205,
+          "postQualifying": 0.239,
+          "finished": 5
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.183,
+          "postQualifying": 0.197,
+          "finished": 6
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.178,
+          "postQualifying": 0.067,
+          "finished": 8
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.136,
+          "postQualifying": 0.252,
+          "finished": 2
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 4,
+      "race": "Miami Grand Prix",
+      "date": "2026-05-03",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.744,
+          "postQualifying": 0.804,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.696,
+          "postQualifying": 0.516,
+          "finished": 4
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.425,
+          "postQualifying": 0.506,
+          "finished": 8
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.276,
+          "postQualifying": 0.179,
+          "finished": 3
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.27,
+          "postQualifying": 0.341,
+          "finished": 2
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.199,
+          "postQualifying": 0.19,
+          "finished": 6
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 5,
+      "race": "Canadian Grand Prix",
+      "date": "2026-05-24",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.792,
+          "postQualifying": 0.771,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.617,
+          "postQualifying": 0.707,
+          "finished": 19
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.408,
+          "postQualifying": 0.2,
+          "finished": 4
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.304,
+          "postQualifying": 0.355,
+          "finished": 11
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.301,
+          "postQualifying": 0.439,
+          "finished": 18
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.248,
+          "postQualifying": 0.247,
+          "finished": 2
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.094,
+          "postQualifying": 0.14,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 6,
+      "race": "Monaco Grand Prix",
+      "date": "2026-06-07",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.84,
+          "postQualifying": 0.884,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.596,
+          "postQualifying": 0.385,
+          "finished": 12
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.405,
+          "postQualifying": 0.412,
+          "finished": 17
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.369,
+          "postQualifying": 0.456,
+          "finished": 2
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.216,
+          "postQualifying": 0.136,
+          "finished": 19
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.201,
+          "postQualifying": 0.159,
+          "finished": 4
+        },
+        {
+          "id": "hadjar",
+          "name": "Isack Hadjar",
+          "team": "Red Bull",
+          "preWeekend": 0.061,
+          "postQualifying": 0.113,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 7,
+      "race": "Barcelona Grand Prix",
+      "date": "2026-06-14",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.868,
+          "postQualifying": 0.809,
+          "finished": 16
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.498,
+          "postQualifying": 0.645,
+          "finished": 2
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.409,
+          "postQualifying": 0.548,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.345,
+          "postQualifying": 0.102,
+          "finished": 15
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.208,
+          "postQualifying": 0.166,
+          "finished": 5
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.207,
+          "postQualifying": 0.284,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 8,
+      "race": "Austrian Grand Prix",
+      "date": "2026-06-28",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.744,
+          "postQualifying": 0.656,
+          "finished": 3
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.484,
+          "postQualifying": 0.618,
+          "finished": 1
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.42,
+          "postQualifying": 0.486,
+          "finished": 5
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.316,
+          "postQualifying": 0.238,
+          "finished": 7
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.28,
+          "postQualifying": 0.195,
+          "finished": 4
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.259,
+          "postQualifying": 0.407,
+          "finished": 8
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.195,
+          "postQualifying": 0.226,
+          "finished": 2
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 9,
+      "race": "British Grand Prix",
+      "date": "2026-07-05",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.718,
+          "postQualifying": 0.79,
+          "finished": 15
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.519,
+          "postQualifying": 0.491,
+          "finished": 2
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.42,
+          "postQualifying": 0.494,
+          "finished": 3
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.294,
+          "postQualifying": 0.192,
+          "finished": 20
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.278,
+          "postQualifying": 0.22,
+          "finished": 4
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.238,
+          "postQualifying": 0.146,
+          "finished": 11
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.235,
+          "postQualifying": 0.406,
+          "finished": 1
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 10,
+      "race": "Belgian Grand Prix",
+      "date": "2026-07-19",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.628,
+          "postQualifying": 0.758,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.516,
+          "postQualifying": 0.582,
+          "finished": 22
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.5,
+          "postQualifying": 0.448,
+          "finished": 4
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.35,
+          "postQualifying": 0.381,
+          "finished": 2
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.257,
+          "postQualifying": 0.427,
+          "finished": 3
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.237,
+          "postQualifying": 0.043,
+          "finished": 7
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 11,
+      "race": "Hungarian Grand Prix",
+      "date": "2026-07-26",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.651,
+          "postQualifying": 0.454,
+          "finished": 3
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.486,
+          "postQualifying": 0.365,
+          "finished": 7
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.478,
+          "postQualifying": 0.418,
+          "finished": 5
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.399,
+          "postQualifying": 0.52,
+          "finished": 4
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.281,
+          "postQualifying": 0.315,
+          "finished": 2
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.203,
+          "postQualifying": 0.431,
+          "finished": 1
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 12,
+      "race": "Dutch Grand Prix",
+      "date": "2026-08-23",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.601,
+          "postQualifying": 0.63,
+          "finished": 2
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.469,
+          "postQualifying": 0.407,
+          "finished": 4
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.449,
+          "postQualifying": 0.55,
+          "finished": 3
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.404,
+          "postQualifying": 0.295,
+          "finished": 5
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.36,
+          "postQualifying": 0.22,
+          "finished": 22
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.274,
+          "postQualifying": 0.497,
+          "finished": 1
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 13,
+      "race": "Italian Grand Prix",
+      "date": "2026-09-06",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.627,
+          "postQualifying": 0.049,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.484,
+          "postQualifying": 0.712,
+          "finished": 2
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.453,
+          "postQualifying": 0.595,
+          "finished": 22
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.449,
+          "postQualifying": 0.55,
+          "finished": 6
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.314,
+          "postQualifying": 0.223,
+          "finished": 4
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.268,
+          "postQualifying": 0.335,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 14,
+      "race": "Spanish Grand Prix",
+      "date": "2026-09-13",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.611,
+          "postQualifying": 0.685,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.54,
+          "postQualifying": 0.384,
+          "finished": 5
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.41,
+          "postQualifying": 0.325,
+          "finished": 4
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.406,
+          "postQualifying": 0.407,
+          "finished": 22
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.326,
+          "postQualifying": 0.538,
+          "finished": 3
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.274,
+          "postQualifying": 0.395,
+          "finished": 2
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 15,
+      "race": "Azerbaijan Grand Prix",
+      "date": "2026-09-26",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.621,
+          "postQualifying": 0.093,
+          "finished": 5
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.544,
+          "postQualifying": 0.77,
+          "finished": 1
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.382,
+          "postQualifying": 0.244,
+          "finished": 2
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.349,
+          "postQualifying": 0.386,
+          "finished": 19
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.318,
+          "postQualifying": 0.53,
+          "finished": 4
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.318,
+          "postQualifying": 0.304,
+          "finished": 6
+        },
+        {
+          "id": "hadjar",
+          "name": "Isack Hadjar",
+          "team": "Red Bull",
+          "preWeekend": 0.086,
+          "postQualifying": 0.209,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 16,
+      "race": "Bahrain Grand Prix in Malaysia",
+      "date": "2026-10-04",
+      "drivers": [
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.626,
+          "postQualifying": 0.385,
+          "finished": 20
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.579,
+          "postQualifying": 0.631,
+          "finished": 2
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.387,
+          "postQualifying": 0.587,
+          "finished": 1
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.338,
+          "postQualifying": 0.308,
+          "finished": 9
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.321,
+          "postQualifying": 0.338,
+          "finished": 4
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.29,
+          "postQualifying": 0.446,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 17,
+      "race": "Singapore Grand Prix",
+      "date": "2026-10-11",
+      "drivers": [
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.599,
+          "postQualifying": 0.03,
+          "finished": 9
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.572,
+          "postQualifying": 0.659,
+          "finished": 3
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.431,
+          "postQualifying": 0.7,
+          "finished": 1
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.328,
+          "postQualifying": 0.463,
+          "finished": 6
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.307,
+          "postQualifying": 0.32,
+          "finished": 4
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.303,
+          "postQualifying": 0.495,
+          "finished": 2
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 18,
+      "race": "United States Grand Prix",
+      "date": "2026-10-25",
+      "drivers": [
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.61,
+          "postQualifying": 0.669,
+          "finished": 3
+        },
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.537,
+          "postQualifying": 0.733,
+          "finished": 1
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.465,
+          "postQualifying": 0.356,
+          "finished": 8
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.341,
+          "postQualifying": 0.357,
+          "finished": 2
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.328,
+          "postQualifying": 0.297,
+          "finished": 4
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.282,
+          "postQualifying": 0.143,
+          "finished": 5
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 19,
+      "race": "Mexico City Grand Prix",
+      "date": "2026-11-01",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.597,
+          "postQualifying": 0.583,
+          "finished": 3
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.595,
+          "postQualifying": 0.492,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.403,
+          "postQualifying": 0.453,
+          "finished": 4
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.381,
+          "postQualifying": 0.53,
+          "finished": 2
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.344,
+          "postQualifying": 0.503,
+          "finished": 6
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.246,
+          "postQualifying": 0.199,
+          "finished": 5
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 20,
+      "race": "Brazilian Grand Prix",
+      "date": "2026-11-08",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.593,
+          "postQualifying": 0.98,
+          "finished": 5
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.585,
+          "postQualifying": 0.029,
+          "finished": 2
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.445,
+          "postQualifying": 0.019,
+          "finished": 9
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.434,
+          "postQualifying": 0.089,
+          "finished": 8
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.34,
+          "postQualifying": 0.373,
+          "finished": 4
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.205,
+          "postQualifying": 0.709,
+          "finished": 1
+        },
+        {
+          "id": "hadjar",
+          "name": "Isack Hadjar",
+          "team": "Red Bull",
+          "preWeekend": 0.144,
+          "postQualifying": 0.294,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 21,
+      "race": "Las Vegas Grand Prix",
+      "date": "2026-11-22",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.677,
+          "postQualifying": 0.558,
+          "finished": 4
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.547,
+          "postQualifying": 0.77,
+          "finished": 1
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.357,
+          "postQualifying": 0.12,
+          "finished": 10
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.352,
+          "postQualifying": 0.098,
+          "finished": 7
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.314,
+          "postQualifying": 0.468,
+          "finished": 2
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.293,
+          "postQualifying": 0.512,
+          "finished": 9
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.128,
+          "postQualifying": 0.01,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 22,
+      "race": "Qatar Grand Prix",
+      "date": "2026-11-29",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.685,
+          "postQualifying": 0.71,
+          "finished": 1
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.556,
+          "postQualifying": 0.448,
+          "finished": 4
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.411,
+          "postQualifying": 0.474,
+          "finished": 5
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.343,
+          "postQualifying": 0.555,
+          "finished": 2
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.289,
+          "postQualifying": 0.186,
+          "finished": 7
+        },
+        {
+          "id": "hamilton",
+          "name": "Lewis Hamilton",
+          "team": "Ferrari",
+          "preWeekend": 0.258,
+          "postQualifying": 0.121,
+          "finished": 6
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.125,
+          "postQualifying": 0.206,
+          "finished": 3
+        }
+      ]
+    },
+    {
+      "season": 2026,
+      "round": 23,
+      "race": "Abu Dhabi Grand Prix",
+      "date": "2026-12-06",
+      "drivers": [
+        {
+          "id": "antonelli",
+          "name": "Andrea Kimi Antonelli",
+          "team": "Mercedes",
+          "preWeekend": 0.683,
+          "postQualifying": 0.71,
+          "finished": 3
+        },
+        {
+          "id": "russell",
+          "name": "George Russell",
+          "team": "Mercedes",
+          "preWeekend": 0.487,
+          "postQualifying": 0.496,
+          "finished": 4
+        },
+        {
+          "id": "max_verstappen",
+          "name": "Max Verstappen",
+          "team": "Red Bull",
+          "preWeekend": 0.459,
+          "postQualifying": 0.514,
+          "finished": 1
+        },
+        {
+          "id": "norris",
+          "name": "Lando Norris",
+          "team": "McLaren",
+          "preWeekend": 0.403,
+          "postQualifying": 0.234,
+          "finished": 5
+        },
+        {
+          "id": "leclerc",
+          "name": "Charles Leclerc",
+          "team": "Ferrari",
+          "preWeekend": 0.237,
+          "postQualifying": 0.131,
+          "finished": 7
+        },
+        {
+          "id": "hadjar",
+          "name": "Isack Hadjar",
+          "team": "Red Bull",
+          "preWeekend": 0.217,
+          "postQualifying": 0.441,
+          "finished": 8
+        },
+        {
+          "id": "piastri",
+          "name": "Oscar Piastri",
+          "team": "McLaren",
+          "preWeekend": 0.135,
+          "postQualifying": 0.182,
+          "finished": 2
+        }
+      ]
+    }
+  ]
+}
