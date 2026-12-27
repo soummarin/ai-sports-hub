@@ -1,0 +1,329 @@
+{
+  "target": "Driver finishes in the top three of a Grand Prix",
+  "source": "Jolpica F1 data dump (CC BY-NC-SA 4.0)",
+  "dataThrough": "2026-12-06",
+  "splits": {
+    "train": {
+      "seasons": "2012-2022",
+      "races": 221,
+      "rows": 4603
+    },
+    "validation": {
+      "seasons": "2023-2024",
+      "races": 46,
+      "rows": 919
+    },
+    "test": {
+      "seasons": "2025-2026",
+      "races": 47,
+      "rows": 985
+    }
+  },
+  "preWeekend": {
+    "chosen": "logistic C=1.0",
+    "validation": {
+      "logistic C=0.01": {
+        "logLoss": 0.2752,
+        "brier": 0.0869,
+        "rocAuc": 0.8903,
+        "top3Precision": 0.529
+      },
+      "logistic C=0.03": {
+        "logLoss": 0.2731,
+        "brier": 0.0866,
+        "rocAuc": 0.8915,
+        "top3Precision": 0.5217
+      },
+      "logistic C=0.1": {
+        "logLoss": 0.2721,
+        "brier": 0.0863,
+        "rocAuc": 0.8923,
+        "top3Precision": 0.529
+      },
+      "logistic C=0.3": {
+        "logLoss": 0.2718,
+        "brier": 0.0862,
+        "rocAuc": 0.8926,
+        "top3Precision": 0.529
+      },
+      "logistic C=1.0": {
+        "logLoss": 0.2716,
+        "brier": 0.0862,
+        "rocAuc": 0.8926,
+        "top3Precision": 0.529
+      },
+      "gradient boosting": {
+        "logLoss": 0.2892,
+        "brier": 0.0906,
+        "rocAuc": 0.8767,
+        "top3Precision": 0.5
+      }
+    },
+    "test": {
+      "logLoss": 0.2451,
+      "brier": 0.0789,
+      "rocAuc": 0.9141,
+      "top3Precision": 0.5816
+    },
+    "testBySeason": {
+      "2025": {
+        "logLoss": 0.2378,
+        "brier": 0.073,
+        "rocAuc": 0.9191,
+        "top3Precision": 0.6528
+      },
+      "2026": {
+        "logLoss": 0.2521,
+        "brier": 0.0845,
+        "rocAuc": 0.9014,
+        "top3Precision": 0.5072
+      }
+    },
+    "calibration": [
+      {
+        "range": "0-5%",
+        "predicted": 0.017,
+        "observed": 0.006,
+        "count": 625
+      },
+      {
+        "range": "5-15%",
+        "predicted": 0.097,
+        "observed": 0.139,
+        "count": 79
+      },
+      {
+        "range": "15-30%",
+        "predicted": 0.225,
+        "observed": 0.322,
+        "count": 90
+      },
+      {
+        "range": "30-50%",
+        "predicted": 0.395,
+        "observed": 0.375,
+        "count": 96
+      },
+      {
+        "range": "50-70%",
+        "predicted": 0.602,
+        "observed": 0.625,
+        "count": 56
+      },
+      {
+        "range": "70-100%",
+        "predicted": 0.797,
+        "observed": 0.667,
+        "count": 39
+      }
+    ],
+    "coefficients": [
+      {
+        "feature": "driver_grid_form",
+        "label": "Driver: average grid slot, last 5 races",
+        "weight": -0.725
+      },
+      {
+        "feature": "championship_share",
+        "label": "Season points as a share of the leader's",
+        "weight": 0.647
+      },
+      {
+        "feature": "team_form",
+        "label": "Team: average finish, last 5 races",
+        "weight": -0.587
+      },
+      {
+        "feature": "driver_retirement_rate",
+        "label": "Driver: retirement rate, last 10 races",
+        "weight": 0.184
+      },
+      {
+        "feature": "driver_podium_rate",
+        "label": "Driver: podium rate, last 10 races",
+        "weight": 0.142
+      },
+      {
+        "feature": "team_podium_rate",
+        "label": "Team: podiums per car, last 10 races",
+        "weight": 0.115
+      },
+      {
+        "feature": "circuit_form",
+        "label": "Driver: average finish at this circuit, last 3 visits",
+        "weight": -0.051
+      },
+      {
+        "feature": "driver_form",
+        "label": "Driver: average finish, last 5 races",
+        "weight": 0.026
+      }
+    ]
+  },
+  "postQualifying": {
+    "chosen": "logistic C=1.0",
+    "validation": {
+      "logistic C=0.01": {
+        "logLoss": 0.2376,
+        "brier": 0.0751,
+        "rocAuc": 0.9236,
+        "top3Precision": 0.5942
+      },
+      "logistic C=0.03": {
+        "logLoss": 0.2299,
+        "brier": 0.0726,
+        "rocAuc": 0.9288,
+        "top3Precision": 0.6232
+      },
+      "logistic C=0.1": {
+        "logLoss": 0.2274,
+        "brier": 0.0713,
+        "rocAuc": 0.9311,
+        "top3Precision": 0.6304
+      },
+      "logistic C=0.3": {
+        "logLoss": 0.2265,
+        "brier": 0.0708,
+        "rocAuc": 0.9318,
+        "top3Precision": 0.6522
+      },
+      "logistic C=1.0": {
+        "logLoss": 0.2262,
+        "brier": 0.0706,
+        "rocAuc": 0.932,
+        "top3Precision": 0.6594
+      },
+      "gradient boosting": {
+        "logLoss": 0.2322,
+        "brier": 0.0721,
+        "rocAuc": 0.9266,
+        "top3Precision": 0.6377
+      }
+    },
+    "test": {
+      "logLoss": 0.2148,
+      "brier": 0.0658,
+      "rocAuc": 0.9369,
+      "top3Precision": 0.6667
+    },
+    "testBySeason": {
+      "2025": {
+        "logLoss": 0.2076,
+        "brier": 0.0611,
+        "rocAuc": 0.9396,
+        "top3Precision": 0.7222
+      },
+      "2026": {
+        "logLoss": 0.2217,
+        "brier": 0.0703,
+        "rocAuc": 0.9313,
+        "top3Precision": 0.6087
+      }
+    },
+    "calibration": [
+      {
+        "range": "0-5%",
+        "predicted": 0.01,
+        "observed": 0.011,
+        "count": 636
+      },
+      {
+        "range": "5-15%",
+        "predicted": 0.092,
+        "observed": 0.052,
+        "count": 77
+      },
+      {
+        "range": "15-30%",
+        "predicted": 0.217,
+        "observed": 0.214,
+        "count": 70
+      },
+      {
+        "range": "30-50%",
+        "predicted": 0.398,
+        "observed": 0.4,
+        "count": 85
+      },
+      {
+        "range": "50-70%",
+        "predicted": 0.587,
+        "observed": 0.606,
+        "count": 66
+      },
+      {
+        "range": "70-100%",
+        "predicted": 0.782,
+        "observed": 0.804,
+        "count": 51
+      }
+    ],
+    "coefficients": [
+      {
+        "feature": "grid",
+        "label": "Starting grid slot",
+        "weight": -1.576
+      },
+      {
+        "feature": "championship_share",
+        "label": "Season points as a share of the leader's",
+        "weight": 0.455
+      },
+      {
+        "feature": "driver_grid_form",
+        "label": "Driver: average grid slot, last 5 races",
+        "weight": -0.304
+      },
+      {
+        "feature": "team_form",
+        "label": "Team: average finish, last 5 races",
+        "weight": -0.289
+      },
+      {
+        "feature": "driver_podium_rate",
+        "label": "Driver: podium rate, last 10 races",
+        "weight": 0.186
+      },
+      {
+        "feature": "driver_retirement_rate",
+        "label": "Driver: retirement rate, last 10 races",
+        "weight": 0.123
+      },
+      {
+        "feature": "team_podium_rate",
+        "label": "Team: podiums per car, last 10 races",
+        "weight": 0.103
+      },
+      {
+        "feature": "driver_form",
+        "label": "Driver: average finish, last 5 races",
+        "weight": -0.035
+      },
+      {
+        "feature": "circuit_form",
+        "label": "Driver: average finish at this circuit, last 3 visits",
+        "weight": -0.0
+      }
+    ]
+  },
+  "baselines": {
+    "Same chance for every driver": {
+      "logLoss": 0.4104,
+      "brier": 0.1226,
+      "rocAuc": 0.5145,
+      "top3Precision": 0.1431
+    },
+    "Championship order only": {
+      "logLoss": 0.2603,
+      "brier": 0.0815,
+      "rocAuc": 0.9059,
+      "top3Precision": 0.5816
+    },
+    "Grid order only (after qualifying)": {
+      "logLoss": 0.2326,
+      "brier": 0.065,
+      "rocAuc": 0.9236,
+      "top3Precision": 0.6738
+    }
+  }
+}
