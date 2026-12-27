@@ -1,0 +1,39 @@
+# Dependencies and builds
+node_modules/
+dist/
+dist-ssr/
+.output/
+.output-*/
+.vinxi/
+.nitro/
+.tanstack/
+.vercel/
+.wrangler/
+*.tsbuildinfo
+
+# Secrets: only the template is tracked
+.env
+.env.*
+!.env.example
+.dev.vars
+*.local
+*.pem
+*.key
+
+# Tests and caches
+coverage/
+test-results/
+playwright-report/
+.cache/
+
+# System, editors and logs
+.DS_Store
+*.log
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
